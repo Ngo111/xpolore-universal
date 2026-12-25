@@ -1,4 +1,3 @@
-```kotlin
 package com.example.omnifile
 
 import android.Manifest
@@ -21,6 +20,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
  */
 @Composable
 fun XpoloreUniversalTheme(content: @Composable () -> Unit) {
-    val colorScheme = if (androidx.compose.foundation.isSystemInDarkTheme()) {
+    val colorScheme = if (isSystemInDarkTheme()) {
         darkColorScheme(
             primary = Color(0xFF6366F1),
             secondary = Color(0xFF10B981),
@@ -448,7 +448,7 @@ fun ConverterScreen(selectedFile: File?, onClearFile: () -> Unit) {
     val availableFormats = remember(selectedFile) {
         when (selectedFile?.extension?.lowercase()) {
             "png", "jpg", "jpeg", "webp", "bmp" -> listOf("PNG", "JPG", "WEBP", "ZIP")
-            "txt", "csv", "json", "md", "log" -> listOf("TXT", "JSON", "CSV", "MD", "ZIP")
+            "txt", "csv", "json", "md", "log" -> listOf("TXT", "ZIP")
             else -> listOf("ZIP")
         }
     }
@@ -733,7 +733,7 @@ private suspend fun performConversion(source: File, targetFormat: String): Strin
                 }
                 "Archived: ${outputFile.name}"
             }
-            "TXT", "JSON", "CSV", "MD" -> {
+            "TXT" -> {
                 val content = source.readText()
                 outputFile.writeText(content)
                 "Converted: ${outputFile.name}"
@@ -769,4 +769,3 @@ private fun formatFileSize(bytes: Long): String {
 private fun formatDate(timestamp: Long): String {
     return SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date(timestamp))
 }
-```
